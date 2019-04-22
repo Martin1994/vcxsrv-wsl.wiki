@@ -14,8 +14,9 @@ Under real Linux, a X server usually listens a Unix Domain Socket (AF_UNIX) at `
 1. Remove `/tmp/.X11-unix`. Command: `sudo rm -rf /tmp/.X11-unix`.
 1. Create a symlink to `/mnt/c/tmp/.X11-unix`. Command: `sudo ln -s /mnt/c/tmp/.X11-unix /tmp/X11-unix`.
 1. Download [the patch for `libxcb`](https://github.com/Martin1994/xcb-libxcb/releases/tag/1.13.1-wsl-patch). If you want to patch by yourself, check [the commit](https://github.com/Martin1994/xcb-libxcb/commit/c4f8e68e5987a8d94f4c1f20135f099c76f33eb2).
-1. Install the patched `libxcb` to `/usr/local/lib` (or anywhere you like, as long as it can be linked). Command: `sudo cp libxcb.so.1.1.0 /usr/local/lib/; sudo ln -s /usr/local/lib/libxcb.so.1.1.0 /usr/local/lib/libxcb.so.1; sudo ln -s /usr/local/lib/libxcb.so.1.1.0 /usr/local/lib/libxcb.so;`
-1. Run your X client with the following environment variable: `LD_LIBRARY_PATH=/usr/local/lib DISPLAY=:0`. Example: `DISPLAY=:0 gnome-terminal`
+1. Install the patched `libxcb` to `/usr/local/lib` (or anywhere you like, as long as it can be linked). Command: `sudo cp libxcb.so.1.1.0 /usr/local/lib/; sudo ln -s /usr/local/lib/libxcb.so.1.1.0 /usr/local/lib/libxcb.so.1; sudo ln -s /usr/local/lib/libxcb.so.1.1.0 /usr/local/lib/libxcb.so;`.
+1. Refresh your ld cache. Command: `sudo ldconfig`.
+1. Run your X client with the following environment variable: `DISPLAY=:0`. Example: `DISPLAY=:0 gnome-terminal`.
 
 ## Why it took so long to port to VcXsrv since Windows 10 supported Unix Domain Socket
 Because writing a new application using Unix Domain Socket is trivial but porting an old one is not. The original code does not expect a Unix Domain Socket API under Win32. I need to revisit all these assumptions. On the other hand, the path of the Unix Domain Socket used by X11 applications is hard-coded, so I have to make sure the POSIX path works under Win32 as well. Lastly, since there are still [some limitations of Unix Domain Socket across Win32 and WSL](https://devblogs.microsoft.com/commandline/windowswsl-interop-with-af_unix/), I spent lots of time debugging and patching `libxcb`.
