@@ -16,7 +16,7 @@ Allows you to use `-nodecoration` together with `-fullscreen`. This is a "window
 ### unix-socket
 Allows you to listen Unix Domain Socket instead of TCP loopback. It's worth mention that there is no guarantee for performance gains, because TCP loopback has been optimized very well. But any way, you are welcomed to do any pressure test to figure out how much performance difference there is between Unix Domain Socket and TCP loopback.
 
-### xquartz-color
+### xquartz-icon
 Switch icon to XQuartz's (with a few modification).
 
 ### release
